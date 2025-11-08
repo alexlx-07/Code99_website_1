@@ -1,0 +1,113 @@
+
+
+
+:root {
+  --card-bg: #fff;
+  --accent: #c2f04b;
+  --speed: 25s; /* scroll speed */
+  background-color: white;
+  color: black;
+}
+
+/* Section Header */
+.high {
+  background: rgba(174, 232, 108, 1);
+  padding: 2px 7px;
+  border-radius: 95px;
+}
+
+/* Main container */
+.placement-container {
+  margin-top: 40px;
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* Scrolling track */
+.scroll-track {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  animation: scroll var(--speed) linear infinite;
+  width: max-content;
+}
+
+.scroll-track:hover {
+  animation-play-state: paused;
+}
+
+/* Each student card */
+.card {
+  width: 320px;
+  height: 425px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 3px 6px;
+  text-align: center;
+  flex-shrink: 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+  transition: transform 0.9s ease;
+  padding: 30px ;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Image */
+.img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 10px auto;
+  display: block;
+  border: 2px solid rgba(0, 0, 0, 1);
+}
+
+/* Text styles */
+.name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 10px;
+  color: #333;
+}
+
+.role {
+  font-size: 14px;
+  font-weight: 600;
+  color: black;
+  margin-top: 8px;
+  /* margin-bottom: 10px; */
+  background-color: #AEE86C;
+  padding: 10px;
+  border-radius: 123.49px;
+}
+
+.company {
+  font-size: 13px;
+  /* color: #555; */
+  width: 81.94684600830078px;
+  height: 36.19982147216797px;
+  margin-top: 12px;
+  background: #f4f4f4;
+  padding: 5px 8px;
+  /* border-radius: 15px; */
+  display: inline-block;
+}
+
+/* Scroll animation */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+/* ----------------------------------------------------- */
+/*  */

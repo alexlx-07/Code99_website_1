@@ -1,0 +1,577 @@
+/* course.css - clean styles for SVG hero + badges */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+:root{
+  --g1: #d8fca8;
+  --g2: #60c442;
+  --maroon: #4a1410;
+  --muted: #445;
+}
+
+*{box-sizing:border-box}
+body{font-family:'Poppins',system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0}
+
+.hero{
+  background: linear-gradient(90deg,var(--g1) 10%, var(--g2) 100%);
+  color:#081012;
+  padding-top:24px;
+  /* position:relative;
+  overflow:visible; */
+}
+
+.container{
+  /* max-width:1280px;
+  margin:0 auto;
+  padding:36px 20px */
+}
+
+/* layout */
+.hero-inner{
+  display:flex;
+            gap:36px;
+            align-items:center;
+            justify-content: center;
+            /* justify-content: space-evenly; */
+            /* justify-content:space-around; */
+            min-height:520px;
+            padding: 0px 40px;
+          }
+
+/* left */
+.hero-left{
+      flex:1;
+      /* max-width:720px */
+    }
+.eyebrow{color:rgba(255,255,255,0.95);font-weight:600;letter-spacing:1px;margin-bottom:12px;opacity:0.95}
+.hero-title{
+    font-size:39.61px;
+    line-height:1.06;
+    margin:4px 0 16px;
+    font-family: Poppins;
+    color:#07111a;
+    /* font-weight:800; */
+  }
+.hero-sub{color:rgba(6,10,8,0.6);max-width:640px;margin-bottom:18px;font-size:15px}
+.hero-cta{display:flex;gap:14px;margin-bottom:20px}
+.btn{padding:12px 26px;border-radius:10px;cursor:pointer}
+.btn.enroll{background:var(--maroon);color:#fff;border:none;width: 200px;font-size: 18px;}
+.btn.outline{background:transparent;color:#07111a;border:2px solid rgba(0,0,0,0.06)}
+
+/* right: svg frame */
+.hero-right{flex:0 0 460px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-svg-frame{position:relative;width:380px;height:380px;display:flex;align-items:center;justify-content:center}
+
+/* dotted circle (SVG absolute) */
+.dotted-circle{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* hero svg person */
+.hero-svg{position:relative;width:320px;height:320px;z-index:2}
+
+/* badges */
+.badge{
+  position:absolute;
+  z-index:4;
+  background:#fff;
+  padding:10px 14px;
+  border-radius:12px;
+  box-shadow:0 16px 28px rgba(0,0,0,0.12);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-width:100px;
+  font-weight:700;
+  color:#07111a;
+}
+.badge .badge-sub{font-size:11px;font-weight:600;color:#666;margin-top:4px}
+
+/* positions - tweak if needed */
+.badge-price{top:18px;right:70px;min-width:120px}
+.badge-no-online{top:28px;right:-12px;min-width:100px}
+.badge-placement{bottom:98px;left:28px;min-width:120px}
+.badge-duration{bottom:34px;right:52px;min-width:110px}
+.badge-free{bottom:-12px;left:56px;padding:8px 18px;border-radius:24px;font-size:14px}
+
+/* stats bar */
+.stats-bar{margin-top:36px}
+.stats{
+    display: flex;
+    background: var(--maroon);
+    color: #fff;
+    /* padding: 48px; */
+    border-radius: 20px;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 120px;
+    width: 70%;
+    position: absolute;
+    transform: translate(20%, -50%);
+  }
+    .stat-card{
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+    .stat-icon{
+     font-size: 51.25984191894531px;
+    }
+
+/* .stat-card{flex:1;background:var(--maroon);color:#fff;padding:18px;border-radius:10px;display:flex;flex-direction:column;align-items:center} */
+.stat-num{font-weight:800;font-size:20px}
+.stat-sub{font-size:13px;opacity:0.95}
+.stat-line{
+    height: 55px;
+    background-color:#fff;
+    width: 3px;
+}
+.stat-card:nth-child(4) .stat-line {
+  display: none;
+}
+
+.stat-flex{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: start;
+    flex-direction: column;
+}
+.rating-soc{
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.rating-social{
+  display: flex;
+
+  flex-direction: column;
+}
+.rating-social p{
+  margin: 0px;
+  font-size: 8px;
+}
+.ratings-list{
+  display: flex;
+  align-items: center;
+}
+.fastarted-1{
+  color: rgba(234, 162, 44, 1);
+}
+/* responsive */
+@media (max-width: 1024px){
+  .hero-inner{flex-direction:column;align-items:flex-start;gap:20px;min-height:auto}
+  .hero-right{order:2;width:100%;justify-content:flex-end}
+  .hero-left{order:1;width:100%}
+  .hero-svg-frame{width:320px;height:320px}
+  .hero-svg{width:260px;height:260px}
+}
+@media (max-width:640px){
+  .hero-title{font-size:28px}
+  .hero-svg{width:220px;height:220px}
+  .stats{flex-direction:column}
+}
+/* --------------------- */
+:root {
+  --accent-green: #AEE86C;
+  --accent-green-2: #c2f04b; /* optional brighter */
+  --card-bg: #0f1720; /* dark background under overlay */
+}
+
+/* Section */
+.project-section {
+  /* padding: 64px 28px; */
+  text-align: center;
+  /* font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; */
+  font-family: Poppins;
+  color: #111827;
+  padding-top: 50px;
+}
+
+/* Heading */
+.project-heading {
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+.highlight {
+  background: rgba(174, 232, 108, 1);
+  /* padding: 4px 10px; */
+  border-radius: 95px;
+  border-radius: 14px;
+}
+
+/* Sub */
+.project-sub {
+  max-width: 900px;
+  margin: 12px auto 34px;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Grid: 4 columns desktop, responsive */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  /* padding: 20px; */
+  justify-items: center;
+  align-items: center;
+  /* margin: 18px auto; */
+  /* max-width: 1300px; */
+}
+
+/* Card */
+.project-card {
+  width: 100%;
+  height: 270px;
+  width: 400px;
+  /* max-width: 350px; */
+  /* background-color: #0f1720; */
+  /* height: 400px; */
+  position: relative;
+  text-align: center;
+}
+
+/* green corner shapes behind image */
+.project-card .corner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--accent-green);
+  border-radius: 14px;
+  z-index: 1;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+   /* background: linear-gradient(90deg,var(--g1) 10%, var(--g2) 100%);    */
+   background-color: #69B215;
+}
+.project-card .left-corner {
+  left: -5px;
+  top: -5px;
+  transform: rotate(0deg);
+}
+.project-card .right-corner {
+  right: -10px;
+  bottom: 35px; /* slightly lower to match image vertical center */
+  transform: rotate(0deg);
+}
+
+/* Image wrap: creates main rounded frame with green outline */
+.project-img-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  /* background-color: #4a1410; */
+  
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+  border: 6px solid transparent; /* spacing so green corner shows behind */
+  /* add small green trim on bottom-right to mimic design */
+}
+
+/* To show subtle green border along certain edges, use pseudo-element */
+.project-img-wrap::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -6px;
+  bottom: -6px;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-green);
+  border-radius: 12px;
+  z-index: 0;
+}
+
+/* Actual image */
+.project-img {
+  display: block;
+  width: 100%;
+  height: -webkit-fill-available;
+  object-fit: cover;
+  background: var(--card-bg);
+  z-index: 2;
+  position: relative;
+}
+
+/* overlay that shows play icon and text */
+.img-overlay {
+  /* height: 280px;
+  width: 450px; */
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  color: #fff;
+  /* background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(0,0,0,0.45)); */
+}
+
+/* play icon style */
+.play-icon {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+/* overlay text */
+.overlay-text {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1px;
+}
+
+/* Title & tech below */
+.proj-title {
+  margin: 16px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+.proj-tech {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* View all button */
+.view-btn {
+  background: #4b1e18;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+.view-btn:hover { opacity: 0.95; }
+
+/* Responsive tweaks */
+@media (max-width: 1100px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .project-img { height: 180px; }
+}
+@media (max-width: 640px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .project-card .left-corner { left: 6px; top: 6px; }
+  .project-card .right-corner { right: 6px; bottom: 36px; }
+  .project-img { height: 220px; }
+}
+
+/* STUDENTS PREFER */
+.why-students-section {
+  display: flex;
+  flex-direction: column;
+
+  /* padding: 80px 40px; */
+  background-color: #fff;
+  align-items: center;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: #000;
+  margin: 0;
+  line-height: 1.3;
+  text-transform: capitalize;
+}
+
+.section-heading .highlight {
+  background-color: #84cc16;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.section-description {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 auto 60px;
+  /* max-width: 900px; */
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 70px;
+  /* row-gap: 50px;
+  column-gap: 100px; */
+  align-items: center;
+}
+
+.feature-card {
+  background: #fff;
+  border: 3px solid #84cc16;
+  border-radius: 20px;
+  /* padding: 40px 30px; */
+  padding: 10px 5px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  /* min-height: 150px; */
+  height: 200px;
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+    position: relative; /* already set in your code but ensure it is present */
+  overflow: visible;  /* allow decorative corners to overflow */
+  z-index: 5;   /* keep content above corner shapes */
+}
+
+/* .feature-card::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -3px;
+  left: 20px;
+  width: 100px;
+  height: 100px;
+  height: 6px;
+  background-color: #84cc16;
+  border-radius: 10px 10px 0 0;
+} */
+
+/* .feature-card:hover .rigth-corner-1{
+  background-color: red;
+} */
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(132, 204, 22, 0.2);
+}
+.project-card:hover .corner{
+  display: none;
+ 
+}
+.hover-card:hover .feature-card{
+  background-color: #60c442;
+  /* color: white !important; */
+}
+.hover-card:hover .hover-lite {
+  color: white;
+}
+.feature-icon {
+  font-size: 38px;
+  color: #000;
+  /* margin-bottom: 20px; */
+}
+
+.feature-title {
+  font-size: 1.125rem;
+  color: #000;
+}
+
+.feature-description {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .why-students-section {
+    padding: 60px 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 1.875rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 30px 20px;
+  }
+}
+/* ensure parent is positioning context */
+
+
+
+/* base corner style */
+.corner {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #AEE86C 0%, #69B215 100%); /* nice gradient */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  pointer-events: none;
+  opacity: 0.98;
+  z-index: 1; /* behind content (content is z-index:5) */
+}
+.left-corner-1{
+  top: -10px;
+  left: -10px;
+  
+}
+.rigth-corner-1{
+left: 281px;
+    bottom: 60px;
+}
+
+.corner-top-left {
+  top: -18px;
+  left: -18px;
+  transform: rotate(-8deg);
+}
+
+/* bottom-right corner (slightly outside) */
+.corner-bottom-right {
+  bottom: -18px;
+  right: -18px;
+  transform: rotate(6deg);
+}
+
+/* Optional: a thinner bar-style corner like your previous ::before */
+.feature-card .corner-bar {
+  position: absolute;
+  top: -6px;
+  left: 20px;
+  width: 100px;
+  height: 100px;
+  background-color: #84cc16;
+  border-radius: 10px 10px 0 0;
+  z-index: 2;
+}
+
+/* Ensure text/icons appear above corners */
+.feature-icon,
+.feature-title,
+.feature-description {
+  position: relative;
+  z-index: 6;
+}
+
+/* Responsive: reduce corner size on small screens */
+@media (max-width: 640px) {
+  .corner {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+  }
+  .corner-top-left { top: -12px; left: -12px; transform: rotate(-6deg); }
+  .corner-bottom-right { bottom: -12px; right: -12px; transform: rotate(4deg); }
+}
